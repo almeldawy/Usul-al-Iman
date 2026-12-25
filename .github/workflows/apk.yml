@@ -54,6 +54,7 @@ jobs:
         working-directory: build/android
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          python3 "$GITHUB_WORKSPACE/.github/plein-ecran.py" "$GITHUB_WORKSPACE"  # plein écran + écran allumé
           for i in 1 2 3; do
             ./gradlew assembleRelease --no-daemon --stacktrace && exit 0
             echo "Échec (tentative $i), nouvel essai dans 60 s…"; sleep 60
