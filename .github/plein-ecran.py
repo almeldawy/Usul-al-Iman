@@ -8,7 +8,7 @@ import os, re, sys
 racine = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('GITHUB_WORKSPACE', '.')
 cibles = []
 for d, sous, fichiers in os.walk(racine):
-    sous[:] = [s for s in sous if s not in ('node_modules', '.git', 'build', '.gradle')]
+    sous[:] = [s for s in sous if s not in ('node_modules', '.git', '.gradle')]
     if 'MainActivity.java' in fichiers and '/android/app/src/main/java/' in d.replace(os.sep, '/') + '/':
         cibles.append(os.path.join(d, 'MainActivity.java'))
 if not cibles:
